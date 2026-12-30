@@ -14,7 +14,6 @@ export class EventsService {
     private readonly publisher: RabbitPublisher,
   ) {}
 
-
   private viewer(authUserId: string) {
     return {
       rsvps: { where: { authUserId }, select: { status: true } },
@@ -89,6 +88,7 @@ export class EventsService {
 
     if (startAt <= new Date()) throw new BadRequestException('El inicio debe ser futuro.');
     const event = await this.prisma.meuredEvent.create({
+      omit: { searchKey: true },
       data: {
         createdByAuthUserId: context.authUserId,
         organizerEntityId: dto.organizerEntityId ?? null,
