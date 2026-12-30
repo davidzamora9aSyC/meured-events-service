@@ -20,16 +20,24 @@ enum MeuredRsvpStatus {
 }
 
 model MeuredEvent {
-  id               String            @id @default(uuid())
-  createdByAuthUserId String
-  organizerEntityId String?
-  title            String
-  description      String
-  startAt          DateTime
-  endAt            DateTime
-  status           MeuredEventStatus @default(PUBLISHED)
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+  id                  String            @id @default(uuid())
+  createdByAuthUserId String?
+  city                String?
+  specialty           String?
+  searchKey           String?
+  organizer           String?
+  officialUrl         String?
+  modality            String?
+  sourcePath          String?
+  allDay              Boolean           @default(false)
+  organizerEntityId   String?
+  title               String
+  description         String
+  startAt             DateTime
+  endAt               DateTime
+  status              MeuredEventStatus @default(PUBLISHED)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
 
   rsvps MeuredEventRsvp[]
 
@@ -40,16 +48,15 @@ model MeuredEvent {
 }
 
 model MeuredEventRsvp {
-  id        String        @id @default(uuid())
-  eventId   String
+  id         String           @id @default(uuid())
+  eventId    String
   authUserId String
-  status    MeuredRsvpStatus
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  status     MeuredRsvpStatus
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
 
   event MeuredEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@unique([eventId, authUserId])
   @@index([authUserId])
 }
-
